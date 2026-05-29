@@ -3,29 +3,42 @@
 | Key | Action |
 |-----|--------|
 | `?` | Show help popup |
-| `i` / `<C-j>` | Focus input editor |
-| `<C-h>` | Focus groups panel |
-| `<C-l>` / `<C-k>` | Focus message panel |
-| `/` | Search messages |
-| `<CR>` | Reply to message / jump to context |
-| `e` | Edit own message |
-| `d` | Delete / revoke message |
-| `f` | Forward message |
-| `r` | Refresh messages |
-| `Esc Esc` | Close chat (preserve cursor) |
-| `q` | Quit (full exit) |
+| `i` | Focus input editor |
+| `<CR>` | Reply to message / jump to original message |
+| `e` | Edit own message (highlighted in blue) |
+| `d` | Delete / revoke message (highlighted in red) |
+| `f` | Forward message to another chat |
+| `G` | Refresh messages, jump to bottom |
+| `@` | Open tool picker |
+
+## Tools (`@` key)
+
+| Tool | Description |
+|------|-------------|
+| **groups** | Switch to another chat (Snacks picker, falls back to `vim.ui.select`) |
+| **refresh** | Refresh current chat messages |
+| **send** | Send a message to current chat |
+| **search** | Search messages in current chat |
+| **refreshmedia** | Refresh media for current messages |
 
 ## Input Editor
 
 | Key | Action |
 |-----|--------|
 | `<CR>` | Send message / confirm edit |
-| `Esc` | Cancel reply/edit mode |
-| `<C-h/j/k/l>` | Navigate panels |
+| `Esc` | Cancel reply/edit/forward mode |
 
-## Groups Panel
+## Commands
 
-| Key | Action |
-|-----|--------|
-| `j/k` | Move cursor |
-| `<CR>` | Open selected chat |
+| Command | Description |
+|---------|-------------|
+| `:Tg` | Toggle Telegram panel (start backend + auth if first run) |
+| `:TgLogout` | Log out, delete local TDLib database, stop server |
+| `:TgSend <chatId> <text>` | Send a message programmatically |
+| `:TgTool` | Open tool picker (equivalent to `@`) |
+| `:TgIssue` | Browse GitHub issues, create branch, close, open in browser |
+| `:TgPr` | Create GitHub PR with branch picker (squash/merge option) |
+
+## Mouse
+
+Scrolling near the top/bottom of the buffer automatically loads older/newer messages.
